@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Calculadora Estilizada</title>
+    <link rel="stylesheet" href="style.css"> <!-- Enlace al archivo externo de estilos -->
+    <script>
+        var valor1 = null;
+        var valor2 = null;
+
+        function multi(){
+            valor1 = document.getElementsByName("num1")[0].value;
+            valor2 = document.getElementsByName("num2")[0].value;
+            prod = parseInt(valor1) * parseInt(valor2);
+            document.getElementById("resultado").innerText = "El resultado de la multiplicación es: " + prod;
+        };
+
+        function suma(){
+            valor1 = document.getElementsByName("num1")[0].value;
+            valor2 = document.getElementsByName("num2")[0].value;
+            prod = parseInt(valor1) + parseInt(valor2);
+            document.getElementById("resultado").innerText = "El resultado de la suma es: " + prod;
+        };
+
+        function resta() {
+            valor1 = document.getElementsByName("num1")[0].value;
+            valor2 = document.getElementsByName("num2")[0].value;
+            prod = parseInt(valor1) - parseInt(valor2);
+            document.getElementById("resultado").innerText = "El resultado de la resta es: " + prod;
+        }
+
+        function division() {
+            valor1 = document.getElementsByName("num1")[0].value;
+            valor2 = document.getElementsByName("num2")[0].value;
+
+            if(parseInt(valor2) === 0){
+                document.getElementById("resultado").innerText = "No se puede dividir entre 0";
+                return;
+            }
+
+            prod = parseInt(valor1) / parseInt(valor2);
+            document.getElementById("resultado").innerText = "El resultado de la división es: " + prod;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>🧮 Calculadora</h1>
+        <form name="form" action="" method="get">
+            <h2>Introduce el número 1</h2>
+            <input type="text" name="num1">
+            <h2>Introduce el número 2</h2>
+            <input type="text" name="num2">
+        </form> 
+
+        <div class="botones">
+            <button onclick="suma()">+</button>
+            <button onclick="multi()">*</button>
+            <button onclick="resta()">-</button>
+            <button onclick="division()">/</button>
+        </div>
+    </div>
+
+    <div id="resultado" class="resultado">Esperando operación...</div>
+
+    <!-- Footer -->
+    <footer>
+        <p>💻 Desarrollado por <strong>Luis Mario Vargas Cárdenas</strong></p>
+    </footer>
+</body>
+</html>
